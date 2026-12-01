@@ -2,8 +2,10 @@
   "slug": "keeping-winter-squash-and-pumpkins",
   "engine": "local",
   "date": "2026-12-01",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-01T07:00:03+01:00",
   "run": "20261201-070001-local",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2026-12-01T07:18:23+01:00",
+  "url": "https://ancestralforge.org/articles/keeping-winter-squash-and-pumpkins"
 }
