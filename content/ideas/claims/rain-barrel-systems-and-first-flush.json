@@ -2,8 +2,10 @@
   "slug": "rain-barrel-systems-and-first-flush",
   "engine": "lobster",
   "date": "2026-12-02",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-02T07:00:36+01:00",
   "run": "20261202-070033-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-02T07:24:47+01:00",
+  "url": "https://ancestralforge.org/articles/rain-barrel-systems-and-first-flush"
 }
