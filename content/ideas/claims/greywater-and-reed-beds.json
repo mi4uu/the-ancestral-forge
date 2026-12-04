@@ -2,8 +2,10 @@
   "slug": "greywater-and-reed-beds",
   "engine": "local",
   "date": "2026-12-04",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-04T07:00:03+01:00",
   "run": "20261204-070001-local",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-04T07:15:36+01:00",
+  "url": "https://ancestralforge.org/articles/greywater-and-reed-beds"
 }
