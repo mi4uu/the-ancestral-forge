@@ -2,8 +2,9 @@
   "slug": "cold-frames-for-year-round-greens",
   "engine": "lobster",
   "date": "2026-12-05",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-05T07:00:20+01:00",
   "run": "20261205-070018-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "reason": "step revise: draft has no frontmatter"
 }
