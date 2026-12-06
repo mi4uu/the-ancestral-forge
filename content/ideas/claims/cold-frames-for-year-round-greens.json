@@ -2,8 +2,9 @@
   "slug": "cold-frames-for-year-round-greens",
   "engine": "nika",
   "date": "2026-12-06",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-06T07:00:03+01:00",
   "run": "20261206-070001-nika",
-  "attempts": 2
+  "attempts": 2,
+  "reason": "step review2: draft has no frontmatter"
 }
