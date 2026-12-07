@@ -2,8 +2,10 @@
   "slug": "sharpening-knives-and-axes-by-hand",
   "engine": "local",
   "date": "2026-12-07",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-07T07:00:03+01:00",
   "run": "20261207-070001-local",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-07T07:12:46+01:00",
+  "url": "https://ancestralforge.org/articles/sharpening-knives-and-axes-by-hand"
 }
