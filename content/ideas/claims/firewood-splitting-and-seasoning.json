@@ -2,8 +2,10 @@
   "slug": "firewood-splitting-and-seasoning",
   "engine": "lobster",
   "date": "2026-12-08",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-08T07:00:25+01:00",
   "run": "20261208-070023-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-08T07:07:43+01:00",
+  "url": "https://ancestralforge.org/articles/firewood-splitting-and-seasoning"
 }
