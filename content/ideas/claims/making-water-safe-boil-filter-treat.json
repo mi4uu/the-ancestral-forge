@@ -2,8 +2,10 @@
   "slug": "making-water-safe-boil-filter-treat",
   "engine": "nika",
   "date": "2026-12-09",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-09T07:00:04+01:00",
   "run": "20261209-070001-nika",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-09T07:05:40+01:00",
+  "url": "https://ancestralforge.org/articles/making-water-safe-boil-filter-treat"
 }
