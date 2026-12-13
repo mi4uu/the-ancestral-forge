@@ -2,8 +2,10 @@
   "slug": "hand-tools-worth-owning",
   "engine": "local",
   "date": "2026-12-13",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-13T07:00:02+01:00",
   "run": "20261213-070000-local",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2026-12-13T07:09:03+01:00",
+  "url": "https://ancestralforge.org/articles/hand-tools-worth-owning"
 }
