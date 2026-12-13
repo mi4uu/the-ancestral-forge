@@ -1,10 +1,9 @@
 {
   "slug": "hand-tools-worth-owning",
-  "engine": "nika",
-  "date": "2026-12-12",
-  "status": "failed",
-  "claimedAt": "2026-12-12T07:00:03+01:00",
-  "run": "20261212-070001-nika",
-  "attempts": 1,
-  "reason": "still reject after 4 revisions: Em dash in 'The five basics\u2014rake, mattock, garden fork, round-point shovel and hoe\u2014remain the cost-effective foundation'. Replace both with commas or brackets. This is "
+  "engine": "local",
+  "date": "2026-12-13",
+  "status": "claimed",
+  "claimedAt": "2026-12-13T07:00:02+01:00",
+  "run": "20261213-070000-local",
+  "attempts": 2
 }
