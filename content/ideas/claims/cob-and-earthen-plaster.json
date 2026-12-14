@@ -2,8 +2,10 @@
   "slug": "cob-and-earthen-plaster",
   "engine": "lobster",
   "date": "2026-12-14",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-14T07:00:46+01:00",
   "run": "20261214-070044-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-14T07:18:03+01:00",
+  "url": "https://ancestralforge.org/articles/cob-and-earthen-plaster"
 }
