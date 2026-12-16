@@ -8,7 +8,7 @@ date: 2026-12-09
 readTime: 4
 excerpt: "A rolling boil for one minute kills pathogens in water, but chemicals and sediment may remain. Here’s how to clear them."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/making-water-safe-boil-filter-treat-hero.webp
 featured: false
 free: true
 sources:
