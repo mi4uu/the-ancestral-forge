@@ -14,3 +14,5 @@ for ATTEMPT in 1 2; do
   case "$RES" in *'"failed"'*) ;; *) break;; esac
 done
 rm -f /home/mjl/forge-automation/repo/automation/work/.quiet
+# Swap in hero images that earlier runs could not make (GPU busy).
+python3 "$FG" backfill-images >> /home/mjl/forge-automation/backfill-images.log 2>&1 || true

@@ -9,6 +9,7 @@ writes files in a run directory and prints one JSON object on stdout.
     forge.py pick|research|outline|draft|review1|revise|review2|image|publish|notify --run DIR
     forge.py fail --run DIR --reason TEXT
     forge.py indexnow [--all] [--url URL ...]
+    forge.py backfill-images [--slug S ...]   (replace fallback heroes on published articles)
 """
 import fcntl, argparse, datetime, difflib, json, os, random, re, subprocess, sys, time, urllib.request, urllib.error
 from pathlib import Path
@@ -727,36 +728,52 @@ def to_webp(png_bytes, dest, max_width=1600, quality=80):
     im.save(dest, "WEBP", quality=quality, method=6)
 
 
-def cmd_image(a):
-    def go():
-        st = load(a.run)
-        d = Path(a.run)
-        text = (d / "draft.md").read_text()
-        fm, body = split_article(text)
+IMG_WAIT_TRIES = 8      # GPU busy (exit 3): wait and retry, about 40 minutes in all
+IMG_WAIT_SECONDS = 300
+
+
+def make_image(run):
+    """Generate hero.webp in the run dir. Returns "" on success or the reason it failed."""
+    st = load(run)
+    d = Path(run)
+    fm, body = split_article((d / "draft.md").read_text())
+    try:
+        prompt = st.get("image_prompt") or strip_fences(agent(run, "imageprompt", "redaktor",
+            fill((PROMPTS / "image.md").read_text(), st, EXCERPT=fm_get(fm, "excerpt")), timeout=300))[:900]
+        if st["engine"] == "local":
+            try:
+                local_call("/unload", timeout=60, method="GET")
+                time.sleep(8)
+            except Exception:
+                pass
         why = ""
-        try:
-            prompt = agent(a.run, "imageprompt", "redaktor",
-                           fill((PROMPTS / "image.md").read_text(), st, EXCERPT=fm_get(fm, "excerpt")), timeout=300)
-            prompt = strip_fences(prompt)[:900]
-            if st["engine"] == "local":
-                try:
-                    local_call("/unload", timeout=60, method="GET")
-                    time.sleep(8)
-                except Exception:
-                    pass
+        for attempt in range(IMG_WAIT_TRIES):
             r = subprocess.run(SSH_IMG, input=prompt.encode(), capture_output=True, timeout=900)
             if r.returncode == 0 and r.stdout[:4] == b"\x89PNG":
                 to_webp(r.stdout, d / "hero.webp")
-                st = load(a.run)
+                st = load(run)
                 st["image"] = "generated"
                 st["image_prompt"] = prompt
-                save(a.run, st)
-            else:
-                why = f"ssh exit {r.returncode}: {r.stderr.decode()[:150]}"
-        except Exception as e:
-            why = str(e)[:200]
+                st.pop("image_note", None)
+                save(run, st)
+                return ""
+            why = f"ssh exit {r.returncode}: {r.stderr.decode()[-150:].strip()}"
+            if r.returncode != 3:
+                break
+            if attempt < IMG_WAIT_TRIES - 1:
+                time.sleep(IMG_WAIT_SECONDS)
+        if "gpu busy" in why:
+            why += f" (salonpc GPU had under 15 GB free for {IMG_WAIT_TRIES * IMG_WAIT_SECONDS // 60} min)"
+        return why
+    except Exception as e:
+        return str(e)[:200]
+
+
+def cmd_image(a):
+    def go():
+        why = make_image(a.run)
         st = load(a.run)
-        if why or "image" not in st:
+        if why or st.get("image") != "generated":
             st["image"] = "fallback"
             st["image_note"] = why or "no image produced"
         save(a.run, st)
@@ -833,12 +850,58 @@ def cmd_notify(a):
     st["total_tokens"], st["total_seconds"] = toks, secs
     save(a.run, st)
     log_run(st)
-    note = "" if st.get("image") == "generated" else f"\nImage: FALLBACK used ({st.get('image_note', '')[:100]})"
+    note = "" if st.get("image") == "generated" else (
+        f"\n\n⚠️ NO HERO IMAGE: placeholder used ({st.get('image_note', '')[:160]}). "
+        "The next run retries it (forge.py backfill-images).")
     rev = " (1 revision)" if st.get("revised") else ""
     telegram(f"The Ancestral Forge [{st['engine']}, {st.get('author', '')}]: published{rev}, {'free' if st.get('free') else 'members only'}\n{st['title']}\n{st['url']}\n"
              f"{'Live now.' if live else 'Goes live within 15 min (server pulls from git).'}"
              f"\n{st.get('words')} words, {secs // 60} min, {toks} tokens{note}")
     out({"ok": True, "url": st["url"], "live": live, "indexnow": pinged, "seconds": secs, "tokens": toks})
+
+
+def cmd_backfill_images(a):
+    """Published articles still showing a fallback hero: generate their image and swap it in."""
+    fallbacks = set(FALLBACK_HERO.values())
+    git_reset_to_origin()
+    todo = []
+    for idx in sorted(ARTICLES.glob("*/index.md")):
+        m = re.search(r"^heroImage:\s*(\S+)", idx.read_text(), re.M)
+        if m and m.group(1) in fallbacks and (not a.slug or idx.parent.name in a.slug):
+            todo.append(idx.parent.name)
+    done, failed = [], []
+    for slug in todo:
+        runs = [r for r in sorted(WORK.glob("*"), reverse=True)
+                if (r / "state.json").exists() and (r / "draft.md").exists() and load(r).get("slug") == slug]
+        if not runs:
+            failed.append(f"{slug}: no run dir")
+            continue
+        run = str(runs[0])
+        why = make_image(run)
+        if why:
+            failed.append(f"{slug}: {why}")
+            if "gpu busy" in why:
+                break
+            continue
+
+        @locked
+        def swap():
+            git_reset_to_origin()
+            idx = ARTICLES / slug / "index.md"
+            img = ROOT / "public" / "images" / f"{slug}-hero.webp"
+            img.write_bytes((Path(run) / "hero.webp").read_bytes())
+            idx.write_text(re.sub(r"^heroImage:\s*\S+", f"heroImage: /images/{slug}-hero.webp", idx.read_text(), count=1, flags=re.M))
+            if not git_sync_push(f"image: {slug} hero (backfill)", [idx, img]):
+                raise RuntimeError("push failed")
+        try:
+            swap()
+            done.append(slug)
+        except Exception as e:
+            failed.append(f"{slug}: {e}")
+    if done or failed:
+        telegram("The Ancestral Forge: hero images backfilled: " + (", ".join(done) or "none")
+                 + ("\n⚠️ still missing: " + "; ".join(failed) if failed else ""))
+    out({"todo": todo, "done": done, "failed": failed})
 
 
 def cmd_finalize(a):
@@ -875,6 +938,8 @@ def main():
     f.add_argument("--engine", required=True)
     f.add_argument("--since", required=True)
     f.add_argument("--note", default="")
+    b = sub.add_parser("backfill-images")
+    b.add_argument("--slug", action="append")
     n = sub.add_parser("indexnow")
     n.add_argument("--all", action="store_true")
     n.add_argument("--url", action="append")
@@ -886,12 +951,12 @@ def main():
         if name == "notify":
             s.add_argument("--no-wait", action="store_true")
     a = p.parse_args()
-    if a.cmd not in ("init", "finalize", "indexnow") and not a.run:
+    if a.cmd not in ("init", "finalize", "indexnow", "backfill-images") and not a.run:
         p.error("--run or $RUN required")
-    if a.cmd not in ("init", "pick", "fail", "finalize", "indexnow") and load(a.run).get("status") == "skipped":
+    if a.cmd not in ("init", "pick", "fail", "finalize", "indexnow", "backfill-images") and load(a.run).get("status") == "skipped":
         out({"skipped": True})
         return
-    globals()["cmd_" + a.cmd](a)
+    globals()["cmd_" + a.cmd.replace("-", "_")](a)
 
 
 if __name__ == "__main__":
