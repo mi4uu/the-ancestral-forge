@@ -8,7 +8,7 @@ date: 2026-12-14
 readTime: 4
 excerpt: "A jar, water, and time can reveal the clay, sand, and silt in your soil. That tells you what to adjust before mixing cob or earthen plaster."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/cob-and-earthen-plaster-hero.webp
 featured: false
 free: true
 sources:
