@@ -867,7 +867,9 @@ def cmd_backfill_images(a):
     todo = []
     for idx in sorted(ARTICLES.glob("*/index.md")):
         m = re.search(r"^heroImage:\s*(\S+)", idx.read_text(), re.M)
-        if m and m.group(1) in fallbacks and (not a.slug or idx.parent.name in a.slug):
+        own = idx.parent.name
+        if m and m.group(1) in fallbacks and not m.group(1).startswith(f"/images/{own}-hero.") \
+                and (not a.slug or own in a.slug):
             todo.append(idx.parent.name)
     done, failed = [], []
     for slug in todo:
