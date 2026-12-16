@@ -8,7 +8,7 @@ date: 2026-12-11
 readTime: 4
 excerpt: "A composting toilet contains and breaks down waste, but only if the conditions are right. Here’s what actually matters."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/composting-toilets-the-basics-hero.webp
 featured: false
 free: true
 sources:
