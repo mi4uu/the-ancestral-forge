@@ -8,7 +8,7 @@ date: 2026-12-10
 readTime: 8
 excerpt: "A 12V solar system fits in a toolbox. It also runs on the bench, so a mistake can catch fire on the bench. Here is how the pieces actually fit together."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/small-12v-off-grid-power-hero.webp
 featured: false
 free: true
 sources:
