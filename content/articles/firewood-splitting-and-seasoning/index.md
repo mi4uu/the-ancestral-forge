@@ -8,7 +8,7 @@ date: 2026-12-08
 readTime: 4
 excerpt: "Green wood hisses in the stove and leaves a tarry mess in the flue. Here’s how to split, stack and season it right."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/firewood-splitting-and-seasoning-hero.webp
 featured: false
 free: false
 sources:
