@@ -2,8 +2,9 @@
   "slug": "frost-dates-and-microclimates",
   "engine": "local",
   "date": "2026-12-16",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-16T07:01:50+01:00",
   "run": "20261216-070148-local",
-  "attempts": 2
+  "attempts": 2,
+  "reason": "step outline: HTTP Error 500: Internal Server Error"
 }
