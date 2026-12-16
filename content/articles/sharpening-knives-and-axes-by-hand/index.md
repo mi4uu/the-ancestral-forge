@@ -8,7 +8,7 @@ date: 2026-12-07
 readTime: 6
 excerpt: "A keen edge needs less force and slips less. A dull blade needs more, and that extra pressure is how a tool ends up cutting the hand holding it."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/sharpening-knives-and-axes-by-hand-hero.webp
 featured: false
 free: true
 sources:
