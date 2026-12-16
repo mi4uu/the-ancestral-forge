@@ -8,7 +8,7 @@ date: 2026-12-13
 readTime: 6
 excerpt: "A small set of tools carries the daily homestead load. Here is the working list, what to look for, and how to keep it sharp."
 illustration: ice-house
-heroImage: /images/rocket-stoves-hero.png
+heroImage: /images/hand-tools-worth-owning-hero.webp
 featured: false
 free: true
 sources:
