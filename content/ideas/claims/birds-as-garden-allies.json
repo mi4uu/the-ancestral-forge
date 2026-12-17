@@ -2,8 +2,9 @@
   "slug": "birds-as-garden-allies",
   "engine": "lobster",
   "date": "2026-12-17",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-17T07:00:39+01:00",
   "run": "20261217-070036-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "reason": "step revise: draft has no frontmatter"
 }
