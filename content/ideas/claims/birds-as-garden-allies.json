@@ -2,8 +2,10 @@
   "slug": "birds-as-garden-allies",
   "engine": "nika",
   "date": "2026-12-18",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-18T07:00:04+01:00",
   "run": "20261218-070001-nika",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2026-12-18T07:20:26+01:00",
+  "url": "https://ancestralforge.org/articles/birds-as-garden-allies"
 }
