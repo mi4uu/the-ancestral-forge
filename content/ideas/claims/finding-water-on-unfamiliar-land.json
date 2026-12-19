@@ -2,8 +2,10 @@
   "slug": "finding-water-on-unfamiliar-land",
   "engine": "local",
   "date": "2026-12-19",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-19T07:00:02+01:00",
   "run": "20261219-070000-local",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-19T07:27:23+01:00",
+  "url": "https://ancestralforge.org/articles/finding-water-on-unfamiliar-land"
 }
