@@ -2,8 +2,10 @@
   "slug": "moon-planting-what-the-trials-show",
   "engine": "lobster",
   "date": "2026-12-20",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-20T07:00:22+01:00",
   "run": "20261220-070020-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-20T07:10:18+01:00",
+  "url": "https://ancestralforge.org/articles/moon-planting-what-the-trials-show"
 }
