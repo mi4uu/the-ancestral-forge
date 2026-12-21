@@ -2,8 +2,9 @@
   "slug": "a-72-hour-home-kit-done-calmly",
   "engine": "nika",
   "date": "2026-12-21",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-21T07:00:03+01:00",
   "run": "20261221-070000-nika",
-  "attempts": 1
+  "attempts": 1,
+  "reason": "step revise: draft has no frontmatter"
 }
