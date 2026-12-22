@@ -2,8 +2,10 @@
   "slug": "a-72-hour-home-kit-done-calmly",
   "engine": "local",
   "date": "2026-12-22",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-22T07:00:02+01:00",
   "run": "20261222-070000-local",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2026-12-22T07:10:29+01:00",
+  "url": "https://ancestralforge.org/articles/a-72-hour-home-kit-done-calmly"
 }
