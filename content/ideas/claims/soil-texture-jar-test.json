@@ -2,8 +2,10 @@
   "slug": "soil-texture-jar-test",
   "engine": "lobster",
   "date": "2026-12-23",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-23T07:00:15+01:00",
   "run": "20261223-070012-lobster",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2026-12-23T07:11:19+01:00",
+  "url": "https://ancestralforge.org/articles/soil-texture-jar-test"
 }
