@@ -1,10 +1,9 @@
 {
   "slug": "cattail-supermarket-of-the-swamp",
-  "engine": "nika",
-  "date": "2026-12-24",
-  "status": "failed",
-  "claimedAt": "2026-12-24T07:00:03+01:00",
-  "run": "20261224-070001-nika",
-  "attempts": 1,
-  "reason": "step draft: draft lists fewer than 3 sources"
+  "engine": "local",
+  "date": "2026-12-25",
+  "status": "claimed",
+  "claimedAt": "2026-12-25T07:00:02+01:00",
+  "run": "20261225-070000-local",
+  "attempts": 2
 }
