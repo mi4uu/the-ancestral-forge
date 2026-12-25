@@ -2,8 +2,9 @@
   "slug": "cattail-supermarket-of-the-swamp",
   "engine": "local",
   "date": "2026-12-25",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-25T07:00:02+01:00",
   "run": "20261225-070000-local",
-  "attempts": 2
+  "attempts": 2,
+  "reason": "still reject after 4 revisions: Dead source: `https://plants.usda.gov/plantguide/` is a generic page that no longer resolves. It is listed three times as the Typha latifolia, T. angustifolia and T. do"
 }
