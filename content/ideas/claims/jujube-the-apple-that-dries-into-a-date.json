@@ -1,10 +1,9 @@
 {
   "slug": "jujube-the-apple-that-dries-into-a-date",
-  "engine": "local",
-  "date": "2026-12-25",
-  "status": "failed",
-  "claimedAt": "2026-12-25T07:26:22+01:00",
-  "run": "20261225-072620-local",
-  "attempts": 1,
-  "reason": "step draft: draft has no frontmatter"
+  "engine": "lobster",
+  "date": "2026-12-26",
+  "status": "claimed",
+  "claimedAt": "2026-12-26T07:00:31+01:00",
+  "run": "20261226-070029-lobster",
+  "attempts": 2
 }
