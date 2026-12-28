@@ -2,8 +2,10 @@
   "slug": "hickory-and-black-walnut-yard-nuts",
   "engine": "local",
   "date": "2026-12-28",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2026-12-28T07:10:10+01:00",
   "run": "20261228-071008-local",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2026-12-28T07:25:38+01:00",
+  "url": "https://ancestralforge.org/articles/hickory-and-black-walnut-yard-nuts"
 }
