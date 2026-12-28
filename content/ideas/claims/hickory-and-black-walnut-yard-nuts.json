@@ -2,8 +2,9 @@
   "slug": "hickory-and-black-walnut-yard-nuts",
   "engine": "local",
   "date": "2026-12-28",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-28T07:00:03+01:00",
   "run": "20261228-070000-local",
-  "attempts": 1
+  "attempts": 1,
+  "reason": "still reject after 4 revisions: Wrong attribution: 'Iowa State University Extension gives that window as mid-September to October [1]'. Iowa State says nuts mature 'in mid- to late September' in Iowa."
 }
