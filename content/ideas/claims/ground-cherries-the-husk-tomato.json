@@ -2,8 +2,9 @@
   "slug": "ground-cherries-the-husk-tomato",
   "engine": "local",
   "date": "2026-12-31",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-31T07:00:03+01:00",
   "run": "20261231-070000-local",
-  "attempts": 2
+  "attempts": 2,
+  "reason": "still reject after 4 revisions: Dead sources: I fetched the UF/IFAS EDIS PDF and the K-State Butler County page, and both returned 404. The lint also flagged the USDA Plants and Fairfax URLs as dead, "
 }
