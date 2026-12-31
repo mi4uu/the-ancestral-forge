@@ -2,8 +2,9 @@
   "slug": "kvass-and-switchel-old-farm-drinks",
   "engine": "local",
   "date": "2026-12-31",
-  "status": "claimed",
+  "status": "failed",
   "claimedAt": "2026-12-31T07:29:06+01:00",
   "run": "20261231-072904-local",
-  "attempts": 1
+  "attempts": 1,
+  "reason": "step review2: agent reviewer bad output: Gateway agent call timed out; the Gateway may still be running this turn. Check `openclaw gateway status` and the session transcript before retrying or rerunni"
 }
