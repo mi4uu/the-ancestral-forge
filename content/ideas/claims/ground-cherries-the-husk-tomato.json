@@ -1,10 +1,9 @@
 {
   "slug": "ground-cherries-the-husk-tomato",
-  "engine": "nika",
-  "date": "2026-12-30",
-  "status": "failed",
-  "claimedAt": "2026-12-30T07:00:03+01:00",
-  "run": "20261230-070001-nika",
-  "attempts": 1,
-  "reason": "step review2: draft has no frontmatter"
+  "engine": "local",
+  "date": "2026-12-31",
+  "status": "claimed",
+  "claimedAt": "2026-12-31T07:00:03+01:00",
+  "run": "20261231-070000-local",
+  "attempts": 2
 }
