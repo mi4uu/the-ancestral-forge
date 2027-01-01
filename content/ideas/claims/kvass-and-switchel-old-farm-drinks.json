@@ -2,8 +2,10 @@
   "slug": "kvass-and-switchel-old-farm-drinks",
   "engine": "nika",
   "date": "2027-01-01",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2027-01-01T07:00:03+01:00",
   "run": "20270101-070000-nika",
-  "attempts": 2
+  "attempts": 2,
+  "publishedAt": "2027-01-01T07:10:49+01:00",
+  "url": "https://ancestralforge.org/articles/kvass-and-switchel-old-farm-drinks"
 }
