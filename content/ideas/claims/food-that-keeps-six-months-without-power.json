@@ -2,8 +2,10 @@
   "slug": "food-that-keeps-six-months-without-power",
   "engine": "local",
   "date": "2027-01-02",
-  "status": "claimed",
+  "status": "published",
   "claimedAt": "2027-01-02T07:00:03+01:00",
   "run": "20270102-070000-local",
-  "attempts": 1
+  "attempts": 1,
+  "publishedAt": "2027-01-02T07:17:05+01:00",
+  "url": "https://ancestralforge.org/articles/food-that-keeps-six-months-without-power"
 }
